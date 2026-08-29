@@ -1,0 +1,43 @@
+{
+  "finished_at": "2026-08-22T08:40:59.872948+00:00",
+  "program_version": "1.0.0",
+  "backbone": "Qwen/Qwen2.5-Omni-3B",
+  "method": "4-bit QLoRA on the Qwen2.5-Omni Thinker",
+  "adapter_path": "C:\\Users\\Win 11 Pro\\Desktop\\T1 Output\\weights\\dhvani_balanced_alm_lora",
+  "example_counts": {
+    "train": 4500,
+    "validation": 250,
+    "test": 250
+  },
+  "source_counts": {
+    "esc50": 1500,
+    "fleurs": 1500,
+    "dhvani": 1000,
+    "mixture": 1000
+  },
+  "training_metrics": {
+    "train_runtime": 8188.6473,
+    "train_samples_per_second": 0.55,
+    "train_steps_per_second": 0.069,
+    "total_flos": 5.9490427214592e+16,
+    "train_loss": 2.9524288664490883,
+    "epoch": 1.0
+  },
+  "validation_metrics": {
+    "eval_loss": 0.1416727602481842,
+    "eval_runtime": 190.0673,
+    "eval_samples_per_second": 1.315,
+    "eval_steps_per_second": 1.315,
+    "epoch": 1.0
+  },
+  "locked_test_metrics": {
+    "locked_test_loss": 0.15891815721988678,
+    "locked_test_runtime": 204.6848,
+    "locked_test_samples_per_second": 1.221,
+    "locked_test_steps_per_second": 1.221,
+    "epoch": 1.0
+  },
+  "test_was_used_for_selection": false,
+  "production_consolidation_performed": false,
+  "note": "The exported adapter is the validation-selected adapter. The locked test was evaluated once and was not folded back into training."
+}

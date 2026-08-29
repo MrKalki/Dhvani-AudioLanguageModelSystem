@@ -1,0 +1,133 @@
+{
+  "project": "DHVANI Balanced ALM 5000 — Layered Review Studio",
+  "version": "2.0.0-layered-review",
+  "generated_at_utc": "2026-08-28T17:09:29.997310+00:00",
+  "purpose": "Drop-in Streamlit upgrade adding speaker/background layers, human correction, audit export, and explicit trained-adapter proof.",
+  "trained_adapter_policy": {
+    "used_as_first_class_inference_stage": true,
+    "expected_relative_path": "weights/dhvani_balanced_alm_lora",
+    "required_files": [
+      "adapter_config.json",
+      "adapter_model.safetensors"
+    ],
+    "binary_weights_in_generated_zip": false,
+    "reason": "The real trained binary weights were not accessible in this chat runtime; the package verifies/reuses the existing project weights and includes a restore script for the recorded training-output path."
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "size_bytes": 597,
+      "sha256": "6f9b7fd6f224b658067ac484ebd51d5d74b2c3c9cc23c48551d91340495f87cf"
+    },
+    {
+      "path": "DEFENSE_GUIDE.md",
+      "size_bytes": 5460,
+      "sha256": "8a1035ee230d3acf5600414ca9695f19d45e7bda9c53019950f33e6acf0737f2"
+    },
+    {
+      "path": "DROP_IN_INSTRUCTIONS.txt",
+      "size_bytes": 547,
+      "sha256": "874a2bc3a334a73e6014b5816de039335e046b14fc484d6840c34c85d4097b85"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 10763,
+      "sha256": "a97621dd97a46d7bd5a38d121cffea7a7115b89e5e1795fd4462dbd1eedbaf9b"
+    },
+    {
+      "path": "balanced_alm_training_report.json",
+      "size_bytes": 1336,
+      "sha256": "1eb955c46900d2e7c54a71f366a83edb58df3054d64110e4d7d8e7acf8830520"
+    },
+    {
+      "path": "dhvani_studio/__init__.py",
+      "size_bytes": 82,
+      "sha256": "6084943ef04187ea64a006cbfe5462dfda4a354495dff8a7bbea0fee931abda3"
+    },
+    {
+      "path": "dhvani_studio/defense.py",
+      "size_bytes": 5588,
+      "sha256": "9642b0b6ca496ec6735d9c2b41dc2dcb32acf43d08aa86d84a76c8daeee47a1c"
+    },
+    {
+      "path": "dhvani_studio/dhvani_core.py",
+      "size_bytes": 46482,
+      "sha256": "fe5b5c3b9932c414da258c1ffdca23ceb6cf0dc5b88ea0cd6f4e4e442e366928"
+    },
+    {
+      "path": "dhvani_studio/layered_audio.py",
+      "size_bytes": 25027,
+      "sha256": "96c2e8f81b5ff7f35ce4c4e6c2bc41922ccf65481eaeafca5c2431f87e8ea992"
+    },
+    {
+      "path": "dhvani_studio/review_store.py",
+      "size_bytes": 5060,
+      "sha256": "ee1347df122eb33c3767f8ba57f272aa91da65d05dcb4646b641ec54ed734e85"
+    },
+    {
+      "path": "export_review_sessions.py",
+      "size_bytes": 2497,
+      "sha256": "560640d6cd7e5be6439001fca7350bb8a8fee9af5af78314f090193005d165c0"
+    },
+    {
+      "path": "install_layered_studio.ps1",
+      "size_bytes": 825,
+      "sha256": "c804c29a3c840598f68d48a105519c751990c8e31d9ab718ae52c98d97057b9f"
+    },
+    {
+      "path": "launch_streamlit.ps1",
+      "size_bytes": 307,
+      "sha256": "cb4519f04fa183604949d502939eea75670511ab54b3bcd6874f4f0e3d40d037"
+    },
+    {
+      "path": "legacy_streamlit_app.py",
+      "size_bytes": 54778,
+      "sha256": "842c708e530bde3e38dc6b32fcf7a6c1415be71f42e52acce3e0179141532f2f"
+    },
+    {
+      "path": "requirements_balanced.txt",
+      "size_bytes": 653,
+      "sha256": "a0895332c968216f06db4ea4f830d792e387552a2272d83fbf43df04efbcbdd7"
+    },
+    {
+      "path": "requirements_layered_studio.txt",
+      "size_bytes": 903,
+      "sha256": "96e47bbbad4ae23989d5b097b4dfeb570577ac022042a9264114f453e3867f5f"
+    },
+    {
+      "path": "restore_existing_adapter.ps1",
+      "size_bytes": 946,
+      "sha256": "e1431c6e20b176dc1549ce73813cedb127ad1bd8795659c9aa1cda21fabcc43c"
+    },
+    {
+      "path": "run_dhvani_prototype.py",
+      "size_bytes": 17366,
+      "sha256": "7060fbf19bc84ef249d34c876f6b9dabace706095f44173de533de5a5661d9ad"
+    },
+    {
+      "path": "streamlit_app.py",
+      "size_bytes": 46618,
+      "sha256": "e608942ad6511f98e45ada1421a2dc033098e5fae0c64a641f94846bdaa9f6bb"
+    },
+    {
+      "path": "test_layered_smoke.py",
+      "size_bytes": 3345,
+      "sha256": "b6327c2e4749c52444d3fede86e7aecc565844f27aad8bcdd646f64dc962e09d"
+    },
+    {
+      "path": "train_balanced_alm_5000.py",
+      "size_bytes": 68522,
+      "sha256": "c8939b402c82a435012e815e69fcd573dd639559391e8f1c427f2eabd968f078"
+    },
+    {
+      "path": "verify_environment.py",
+      "size_bytes": 4565,
+      "sha256": "7ffcd382f5874dd3cd55eed06b5626f64a26be294cf80edcd4816b91486036b1"
+    },
+    {
+      "path": "weights/dhvani_balanced_alm_lora/README_KEEP_EXISTING_WEIGHTS.txt",
+      "size_bytes": 420,
+      "sha256": "3b7d9db51309725a978ea960afce45939256275c987151e47f49f027d984638e"
+    }
+  ]
+}

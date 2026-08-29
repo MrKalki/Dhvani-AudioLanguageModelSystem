@@ -1,0 +1,125 @@
+# ==============================
+# DHVANI .gitignore
+# ==============================
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache / compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# IDE / editor files
+.idea/
+.vscode/
+*.iml
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Keep the example config
+!.env.example
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs / temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local review / generated sessions
+review_sessions/*
+!review_sessions/.gitkeep
+
+# Human-generated local exports
+dhvani_review_*.json
+review_export_*.json
+
+# Temporary / generated audio
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+
+# Keep audio only if you intentionally add dataset/demo folders later
+# Example:
+# !demo_audio/*.wav
+
+# Local model caches
+.cache/
+huggingface/
+hf_cache/
+
+# Large Hugging Face cache artifacts
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Old development / patch files
+legacy_*.py
+*_backup.py
+*_old.py
+*_copy.py
+
+# Local installer / recovery scripts
+install_faster_whisper.ps1
+install_layered_studio.ps1
+restore_existing_adapter.ps1
+
+# Development-only verification scripts
+verify_*.py
+test_layered_smoke.py
+
+# Temporary patch / drop-in documentation
+DROP_IN_INSTRUCTIONS.txt
+README_KEEP_EXISTING_WEIGHTS.txt
+
+# Training outputs / checkpoints
+checkpoints/
+checkpoint-*/
+runs/
+wandb/
+tensorboard/
+training_output/
+outputs/
+
+# Dataset cache / generated intermediate data
+dataset_cache/
+processed_data/
+temp_data/
+tmp/
+

@@ -1,0 +1,25 @@
+# Keep the CUDA-enabled torch/torchaudio already installed in your environment.
+# Do not run a generic "pip install torch" because it can replace CUDA PyTorch.
+numpy>=2.1
+scipy>=1.14
+soundfile>=0.13
+python-dotenv>=1.1
+streamlit>=1.40
+
+# Public-data streaming and caching.
+datasets>=4.0
+pyarrow>=19
+huggingface-hub>=0.34
+
+# Qwen2.5-Omni 4-bit QLoRA.
+transformers>=5.0.0
+accelerate>=1.10
+peft>=0.18
+bitsandbytes>=0.49
+safetensors>=0.5
+sentencepiece>=0.2
+
+# Compatibility pin for the user's CUDA 12.8 Windows environment.  ORT 1.29
+# pulled CUDA 13 packages there; 1.26 exposes CUDAExecutionProvider correctly.
+onnxruntime-gpu>=1.22,<1.27
+onnx>=1.20,<1.21
