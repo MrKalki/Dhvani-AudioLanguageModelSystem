@@ -1,8 +1,8 @@
 # Dhvani
 
-Dhvani is an audio understanding prototype for recordings that contain both speech and environmental sound. Team IDK built it for its internal Smart India Hackathon presentation based on problem statement 25242.
+[View the SIH presentation](DHVANI-SIH-Presentation.pdf)
 
-[View the SIH presentation](docs/DHVANI-SIH-Presentation.pdf)
+Dhvani is an audio understanding prototype for recordings that contain both speech and environmental sound. Team IDK built it for its internal Smart India Hackathon presentation based on problem statement 25242.
 
 ## What the app does
 
