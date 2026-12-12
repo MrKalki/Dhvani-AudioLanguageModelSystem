@@ -3,7 +3,7 @@
   "program_version": "1.0.0",
   "backbone": "Qwen/Qwen2.5-Omni-3B",
   "method": "4-bit QLoRA on the Qwen2.5-Omni Thinker",
-  "adapter_path": "C:\\Users\\Win 11 Pro\\Desktop\\T1 Output\\weights\\dhvani_balanced_alm_lora",
+  "adapter_path": "weights/dhvani_balanced_alm_lora",
   "example_counts": {
     "train": 4500,
     "validation": 250,

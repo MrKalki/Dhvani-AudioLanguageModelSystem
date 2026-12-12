@@ -1,32 +1,30 @@
-# Dhvani
+# Dhvani - Joint Speech and Sound Understanding
 
 [View the SIH presentation](DHVANI-SIH-Presentation.pdf)
 
-Dhvani is an audio understanding prototype for recordings that contain both speech and environmental sound. Team IDK built it for its internal Smart India Hackathon presentation based on problem statement 25242.
+Dhvani analyzes what people say, what else can be heard, and how those sounds relate. Team IDK built it for GITAM's internal Smart India Hackathon selection, based on problem statement 25242.
 
-## What the app does
+## How it works
 
-The Streamlit app accepts up to 20 seconds of uploaded or microphone audio. It shows speaker timelines, transcripts, and possible background events. Reviewers can listen to the separated tracks, correct the results, and save a review session.
+The Streamlit app takes a short recording, identifies who is speaking when, and groups the result into speaker tracks and a residual background track. Whisper transcribes the speaker tracks, IndicConformer can provide a Telugu or Hindi cross-check, and AudioSet AST proposes environmental sound events from the background track.
 
-We trained a 4-bit QLoRA adapter for Qwen2.5-Omni-3B Thinker on 5,000 supervised examples combining speech and environmental sound. The adapter analyzes the original recording. The app also uses pyannote for speaker diarization, Whisper for transcription, and AudioSet AST for background event candidates. IndicConformer can provide a secondary transcript for Hindi and Telugu.
+In parallel, our Qwen2.5-Omni-3B adapter analyzes the original audio. Dhvani combines the transcript, speaker timing, sound events, and adapter output to explain what may be happening in the recording. The reviewer can listen to the tracks, correct transcripts and event labels, and save the reviewed result.
 
 ## Run locally
 
-Use a Python environment with CUDA-enabled PyTorch and torchaudio. From the repository root:
+Use a Python environment with CUDA-enabled PyTorch and torchaudio, then run from the repository root:
 
-```powershell
+~~~powershell
 python -m pip install -r requirements_layered_studio.txt
+git lfs pull
 Copy-Item .env.example .env
-```
-
-Set `HF_TOKEN` in `.env` using a Hugging Face account with access to `pyannote/speaker-diarization-community-1`. The app looks for the trained adapter in `weights/dhvani_balanced_alm_lora/`. If Git checked out an LFS pointer for the weights, run `git lfs pull`. Set `DHVANI_ADAPTER_PATH` if the adapter is stored elsewhere.
-
-```powershell
 python -m streamlit run streamlit_app.py
-```
+~~~
 
-The first run downloads model dependencies. Saved review sessions can contain the original recording and derived audio tracks.
+Set `HF_TOKEN` in `.env` using an account with access to `pyannote/speaker-diarization-community-1` before analyzing audio. The adapter lives in `weights/dhvani_balanced_alm_lora/`. To use an adapter stored elsewhere, set `DHVANI_ADAPTER_PATH`. The app accepts recordings up to 20 seconds. A saved review can contain the original audio and derived tracks.
 
 ## Training and evaluation
 
-The dataset was split into 4,500 training, 250 validation, and 250 held-out examples. The training report records a validation generation loss of 0.1417 and a held-out generation loss of 0.1589. These figures measure structured generation loss. Transcription, diarization, and sound classification each require their own evaluation.
+We trained a 4-bit QLoRA adapter on 5,000 speech-and-sound examples. The supervision combined examples derived from 195 reviewed recordings, FLEURS speech, ESC-50 sounds, and controlled waveform mixtures. The split used 4,500 training, 250 validation, and 250 held-out examples. The [training report](balanced_alm_training_report.json) records structured-generation losses of 0.1417 on validation and 0.1589 on the held-out set. Transcription, speaker separation, and sound classification require their own measurements.
+
+[Audio analysis and evidence assembly](dhvani_studio/) · [Training script](train_balanced_alm_5000.py)

@@ -58,7 +58,7 @@ from dhvani_studio.speaker_fusion import (
 from dhvani_studio.review_store import append_review_index, save_review_session
 
 
-APP_TITLE = "DHVANI Layered Review Studio"
+APP_TITLE = "Dhvani - Joint Speech and Sound Understanding"
 PROJECT_ROOT = Path(__file__).resolve().parent
 DECISIONS = ["accept", "reject", "uncertain"]
 TRISTATE = ["unknown", "true", "false"]
@@ -1359,7 +1359,7 @@ if isinstance(machine, dict) and isinstance(arrays, dict):
             "Background layers",
             "Trained adapter",
             "Human correction",
-            "Defence / audit",
+            "Model & evidence",
         ]
     )
 
@@ -1875,29 +1875,26 @@ if isinstance(machine, dict) and isinstance(arrays, dict):
             )
 
     with tabs[5]:
-        st.subheader("Why this implementation is defensible")
+        st.subheader("Model and training")
 
-        st.markdown("### Two expected deliverables")
+        st.markdown("### Dataset and trained model")
         st.success("1. Joint speech + non-speech supervision dataset: 5,000 balanced examples.")
         st.success("2. AI model trained on that dataset: Qwen2.5-Omni-3B DHVANI 4-bit QLoRA.")
 
-        st.markdown("### Training proof")
+        st.markdown("### Training configuration")
         st.json(TRAINING_PROOF)
 
         st.markdown("### Full inference architecture")
         st.dataframe(pd.DataFrame(judge_ready_architecture()), use_container_width=True, hide_index=True)
 
-        st.markdown("### Claims the team can safely defend")
+        st.markdown("### How to interpret the evidence")
         for line in defense_lines():
             st.markdown(f"- {line}")
 
-        st.markdown("### What this new review studio adds")
+        st.markdown("### Reviewing a recording")
         st.write(
-            "The original prototype was speaker-aware but did not fully expose timestamped diarization. "
-            "This studio now makes the speaker lanes, residual background layer, candidate events, "
-            "machine-vs-human corrections, and time relationships directly inspectable. "
-            "That strengthens the demo without changing the scientific claim: the trained DHVANI adapter "
-            "is the learned contribution; specialists improve reliability and auditability."
+            "Use the speaker lanes and background track to listen to the evidence behind each result. "
+            "Corrections are saved alongside the model output for later review."
         )
 
         st.markdown("### Important limitation")
