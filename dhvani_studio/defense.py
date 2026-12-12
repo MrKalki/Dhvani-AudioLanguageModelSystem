@@ -133,10 +133,8 @@ def judge_ready_architecture() -> list[dict[str, str]]:
 
 def defense_lines() -> list[str]:
     return [
-        "Expected artifact 1: a joint speech/non-speech training dataset — delivered as a 5,000-example balanced supervision set.",
-        "Expected artifact 2: an AI model trained on that generated dataset — delivered as the DHVANI Qwen2.5-Omni-3B QLoRA adapter.",
-        "195 refers to real-world human-corrected recordings; 5,000 refers to training examples, not 5,000 manually recorded clips.",
-        "The trained adapter remains a first-class inference stage. Specialist models are reliability checks, not a replacement for the trained contribution.",
+        "The training set contains 5,000 supervision examples, including examples derived from 195 reviewed recordings.",
+        "The trained adapter and the specialist models produce separate evidence for scene interpretation.",
         "Background voices are acoustic evidence and are not automatically promoted into foreground transcript.",
         "Sound labels remain candidates until human review or independent evidence supports them.",
         "The final scene explanation must state uncertainty when the evidence does not justify a specific setting.",

@@ -197,16 +197,17 @@ def load_project_env() -> None:
 load_project_env()
 
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
 def default_adapter_path() -> str:
     configured = os.getenv("DHVANI_ADAPTER_PATH", "").strip()
     if configured:
         return configured
-    root = Path(__file__).resolve().parent.parent
     candidates = [
-        root / "weights" / "dhvani_balanced_alm_lora",
-        root / "dhvani_balanced_alm_lora",
-        root / "fusion_model" / "dhvani_balanced_alm_lora",
-        Path(r"C:\Users\Win 11 Pro\Desktop\T1 Output\weights\dhvani_balanced_alm_lora"),
+        PROJECT_ROOT / "weights" / "dhvani_balanced_alm_lora",
+        PROJECT_ROOT / "dhvani_balanced_alm_lora",
+        PROJECT_ROOT / "fusion_model" / "dhvani_balanced_alm_lora",
     ]
     for candidate in candidates:
         if (candidate / "adapter_config.json").is_file():
@@ -215,7 +216,10 @@ def default_adapter_path() -> str:
 
 
 def resolve_adapter(value: str) -> Path:
-    path = Path(value.strip().strip('"').strip("'")).expanduser().resolve()
+    path = Path(value.strip().strip('"').strip("'")).expanduser()
+    if not path.is_absolute():
+        path = PROJECT_ROOT / path
+    path = path.resolve()
     required = [path / "adapter_config.json", path / "adapter_model.safetensors"]
     missing = [item.name for item in required if not item.is_file()]
     if missing:
